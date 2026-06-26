@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}Products — {{ shop.name }}{% endblock %}
+
+{% block content %}
+<section class="section" style="padding-bottom:24px;">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">Catalog</div>
+      <h2>All Products</h2>
+      <p>CCTV cameras, laptops, computers, printers, inverters, biometric devices and more.</p>
+    </div>
+
+    <form method="get" class="filters-bar">
+      <input type="text" name="search" class="search-input" placeholder="Search products..." value="{{ search }}">
+      <select name="category" class="select-input" onchange="this.form.submit()">
+        <option value="All" {% if selected_category=='All' %}selected{% endif %}>All Categories</option>
+        {% for c in categories %}
+        <option value="{{ c }}" {% if selected_category==c %}selected{% endif %}>{{ c }}</option>
+        {% endfor %}
+      </select>
+      <button type="submit" class="btn btn--ghost">Filter</button>
+    </form>
+  </div>
+</section>
+
+<section style="padding:0 0 8px;">
+  <div class="cat-strip">
+    <a href="{{ url_for('products_page') }}" class="cat-chip {{ 'active' if selected_category=='All' }}">All</a>
+    {% for c in categories %}
+    <a href="{{ url_for('products_page', category=c) }}" class="cat-chip {{ 'active' if selected_category==c }}">{{ c }}</a>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section" style="padding-top:0;">
+  <div class="container">
+    {% if products %}
+    <div class="grid">
+      {% for p in products %}
+      <a href="{{ url_for('product_detail', product_id=p._id) }}" class="product-card">
+        <div class="product-card__img">
+          {% if p.in_stock %}<span class="stock-badge stock-badge--in">IN STOCK</span>{% else %}<span class="stock-badge stock-badge--out">OUT OF STOCK</span>{% endif %}
+          {% if p.image %}
+            <img src="{{ url_for('static', filename='uploads/' + p.image) }}" alt="{{ p.name }}">
+          {% else %}
+            <span class="placeholder">NO IMAGE</span>
+          {% endif %}
+        </div>
+        <div class="product-card__body">
+          <span class="product-card__cat">{{ p.category }}</span>
+          <span class="product-card__name">{{ p.name }}</span>
+          <span class="product-card__desc">{{ p.description }}</span>
+          <div class="product-card__footer">
+            {% if p.price %}<span class="product-card__price">₹{{ p.price }}</span>{% else %}<span></span>{% endif %}
+            <span class="mono" style="font-size:0.78rem;color:var(--slate);">View →</span>
+          </div>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state">
+      <h3>No products found</h3>
+      <p>Try a different search term or category, or call us directly — {{ shop.phone }}</p>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

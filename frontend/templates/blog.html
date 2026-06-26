@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Blog — {{ shop.name }}{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">Blog</div>
+      <h2>Tips, Guides &amp; Updates</h2>
+      <p>Practical advice on CCTV setup, computer maintenance, and the latest in security technology.</p>
+    </div>
+
+    {% if posts %}
+    <div class="blog-grid">
+      {% for post in posts %}
+      <a href="{{ url_for('blog_detail', slug=post.slug) }}" class="blog-card">
+        <div class="blog-card__img">
+          {% if post.image %}
+            <img src="{{ url_for('static', filename='uploads/' + post.image) }}" alt="{{ post.title }}">
+          {% endif %}
+        </div>
+        <div class="blog-card__body">
+          <span class="blog-card__date mono">{{ post.created_at|fmtdate }}</span>
+          <span class="blog-card__title">{{ post.title }}</span>
+          <span class="blog-card__excerpt">{{ post.excerpt }}</span>
+          <span class="blog-card__readmore">Read more →</span>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state">
+      <h3>No blog posts yet</h3>
+      <p>Check back soon for updates and tips.</p>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

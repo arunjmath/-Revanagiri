@@ -1,0 +1,53 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}Enquiries — Admin{% endblock %}
+
+{% block admin_content %}
+<div class="admin-topbar">
+  <h1>Enquiries</h1>
+</div>
+
+<div class="section-toolbar">
+  <div class="filter-tabs">
+    <a href="{{ url_for('admin_enquiries', status='all') }}" class="filter-tab {{ 'active' if status_filter=='all' else '' }}">All</a>
+    <a href="{{ url_for('admin_enquiries', status='new') }}" class="filter-tab {{ 'active' if status_filter=='new' else '' }}">New</a>
+    <a href="{{ url_for('admin_enquiries', status='contacted') }}" class="filter-tab {{ 'active' if status_filter=='contacted' else '' }}">Contacted</a>
+    <a href="{{ url_for('admin_enquiries', status='closed') }}" class="filter-tab {{ 'active' if status_filter=='closed' else '' }}">Closed</a>
+  </div>
+</div>
+
+<div class="admin-table-wrap">
+  <table class="admin-table">
+    <thead>
+      <tr><th>Name</th><th>Phone</th><th>Email</th><th>Product</th><th>Message</th><th>Status</th><th>Date</th><th>Actions</th></tr>
+    </thead>
+    <tbody>
+      {% for e in enquiries %}
+      <tr>
+        <td>{{ e.name }}</td>
+        <td class="mono"><a href="tel:{{ e.phone }}" style="color:var(--teal);">{{ e.phone }}</a></td>
+        <td style="font-size:0.82rem;color:var(--slate);">{{ e.email or '—' }}</td>
+        <td>{{ e.product_interest or '—' }}</td>
+        <td style="max-width:220px;font-size:0.82rem;color:var(--slate);">{{ e.message or '—' }}</td>
+        <td>
+          <form method="post" action="{{ url_for('admin_update_enquiry_status', enquiry_id=e._id) }}" style="display:inline;">
+            <select name="status" onchange="this.form.submit()" class="select-input" style="padding:5px 10px;font-size:0.78rem;">
+              <option value="new" {% if e.status=='new' %}selected{% endif %}>New</option>
+              <option value="contacted" {% if e.status=='contacted' %}selected{% endif %}>Contacted</option>
+              <option value="closed" {% if e.status=='closed' %}selected{% endif %}>Closed</option>
+            </select>
+          </form>
+        </td>
+        <td class="mono" style="color:var(--slate);font-size:0.78rem;">{{ e.created_at|fmtdate }}</td>
+        <td>
+          <form method="post" action="{{ url_for('admin_delete_enquiry', enquiry_id=e._id) }}" onsubmit="return confirm('Delete this enquiry?');">
+            <button type="submit" class="btn btn--danger btn--sm">Delete</button>
+          </form>
+        </td>
+      </tr>
+      {% else %}
+      <tr><td colspan="8" style="text-align:center;color:var(--slate);padding:30px;">No enquiries found.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

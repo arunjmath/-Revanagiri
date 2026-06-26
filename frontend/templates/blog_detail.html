@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}{{ post.title }} — {{ shop.name }}{% endblock %}
+
+{% block content %}
+<article class="blog-detail">
+  <span class="blog-detail__date mono">{{ post.created_at|fmtdate('%d %B %Y') }}</span>
+  <h1>{{ post.title }}</h1>
+
+  {% if post.image %}
+  <div class="blog-detail__img">
+    <img src="{{ url_for('static', filename='uploads/' + post.image) }}" alt="{{ post.title }}">
+  </div>
+  {% endif %}
+
+  <div class="blog-detail__content">{{ post.content }}</div>
+
+  <div style="margin-top:40px;padding-top:24px;border-top:1px solid var(--border);">
+    <a href="{{ url_for('blog_page') }}" class="btn btn--ghost">← Back to Blog</a>
+  </div>
+</article>
+{% endblock %}

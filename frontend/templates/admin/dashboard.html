@@ -1,0 +1,54 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}Dashboard — Admin{% endblock %}
+
+{% block admin_content %}
+<div class="admin-topbar">
+  <h1>Dashboard</h1>
+</div>
+
+<div class="stat-grid">
+  <div class="stat-card">
+    <span class="stat-card__label">Total Products</span>
+    <div class="stat-card__num">{{ products|length }}</div>
+  </div>
+  <div class="stat-card">
+    <span class="stat-card__label">Blog Posts</span>
+    <div class="stat-card__num">{{ posts|length }}</div>
+  </div>
+  <div class="stat-card">
+    <span class="stat-card__label">New Enquiries</span>
+    <div class="stat-card__num stat-card__num--orange">{{ new_enquiry_count }}</div>
+  </div>
+</div>
+
+<div class="section-toolbar">
+  <h2 style="font-size:1.1rem;">Recent Enquiries</h2>
+  <a href="{{ url_for('admin_enquiries') }}" class="btn btn--ghost btn--sm">View All →</a>
+</div>
+
+<div class="admin-table-wrap">
+  <table class="admin-table">
+    <thead>
+      <tr><th>Name</th><th>Phone</th><th>Product</th><th>Status</th><th>Date</th></tr>
+    </thead>
+    <tbody>
+      {% for e in enquiries[:5] %}
+      <tr>
+        <td>{{ e.name }}</td>
+        <td class="mono">{{ e.phone }}</td>
+        <td>{{ e.product_interest or '—' }}</td>
+        <td><span class="status-pill status-pill--{{ e.status }}">{{ e.status|upper }}</span></td>
+        <td class="mono" style="color:var(--slate);font-size:0.78rem;">{{ e.created_at|fmtdate }}</td>
+      </tr>
+      {% else %}
+      <tr><td colspan="5" style="text-align:center;color:var(--slate);padding:30px;">No enquiries yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<div style="display:flex;gap:14px;margin-top:32px;flex-wrap:wrap;">
+  <a href="{{ url_for('admin_new_product') }}" class="btn btn--primary">+ Add Product</a>
+  <a href="{{ url_for('admin_new_post') }}" class="btn btn--ghost">+ Write Blog Post</a>
+</div>
+{% endblock %}

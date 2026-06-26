@@ -1,0 +1,52 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}{{ 'Edit' if post else 'New' }} Post — Admin{% endblock %}
+
+{% block admin_content %}
+<div class="admin-topbar">
+  <h1>{{ 'Edit Blog Post' if post else 'Write New Blog Post' }}</h1>
+  <a href="{{ url_for('admin_blog') }}" class="btn btn--ghost btn--sm">← Back to Blog</a>
+</div>
+
+{% if error %}
+<div class="form-error" style="max-width:640px;">{{ error }}</div>
+{% endif %}
+
+<div class="admin-card" style="max-width:760px;">
+  <form method="post" enctype="multipart/form-data">
+    {% if post and post.image %}
+    <div class="form-group">
+      <label>Current Image</label>
+      <img src="{{ url_for('static', filename='uploads/' + post.image) }}" class="current-image" alt="">
+    </div>
+    {% endif %}
+
+    <div class="form-group">
+      <label for="image">{{ 'Replace Cover Image' if post else 'Cover Image' }}</label>
+      <input type="file" id="image" name="image" accept="image/*">
+    </div>
+
+    <div class="form-group">
+      <label for="title">Title *</label>
+      <input type="text" id="title" name="title" value="{{ post.title if post else '' }}" required>
+    </div>
+
+    <div class="form-group">
+      <label for="excerpt">Excerpt (short summary, optional)</label>
+      <textarea id="excerpt" name="excerpt" rows="2">{{ post.excerpt if post else '' }}</textarea>
+    </div>
+
+    <div class="form-group">
+      <label for="content">Content *</label>
+      <textarea id="content" name="content" rows="12" required>{{ post.content if post else '' }}</textarea>
+    </div>
+
+    <div class="form-group checkbox-row">
+      <input type="checkbox" id="published" name="published_checkbox" {% if not post or post.published %}checked{% endif %} onchange="document.getElementById('published_hidden').value = this.checked ? 'true' : 'false';">
+      <input type="hidden" id="published_hidden" name="published" value="{{ 'true' if (not post or post.published) else 'false' }}">
+      <label for="published" style="margin:0;">Published (visible on site)</label>
+    </div>
+
+    <button type="submit" class="btn btn--primary">{{ 'Save Changes' if post else 'Publish Post' }}</button>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}{{ shop.name }}{% endblock %}</title>
+<meta name="description" content="CCTV cameras, laptops, computers, printers, inverters and more — {{ shop.name }}, Kalaburagi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+{% block extra_head %}{% endblock %}
+</head>
+<body>
+
+<div class="statusbar">
+  <div class="statusbar__inner">
+    <span class="statusbar__item"><span class="dot dot--live"></span> SYSTEM ONLINE</span>
+    <span class="statusbar__item statusbar__gstin">GSTIN: {{ shop.gstin }}</span>
+    <span class="statusbar__item statusbar__phone">CALL: {{ shop.phone }}</span>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a href="{{ url_for('home') }}" class="brand">
+      <span class="brand__mark">RG</span>
+      <span class="brand__text">
+        <span class="brand__name">Revanagiri</span>
+        <span class="brand__tag">Computer &amp; Security Systems</span>
+      </span>
+    </a>
+    <nav class="main-nav" id="mainNav">
+      <a href="{{ url_for('home') }}">Home</a>
+      <a href="{{ url_for('products_page') }}">Products</a>
+      <a href="{{ url_for('products_page') }}" class="nav-cta-link">Browse Products</a>
+      <a href="{{ url_for('blog_page') }}">Blog</a>
+      <a href="{{ url_for('contact_page') }}">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <button class="btn btn--call" id="callBtn" aria-haspopup="dialog" aria-controls="callModal">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        Call Now
+      </button>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+{% block content %}{% endblock %}
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div class="footer-col footer-col--brand">
+      <span class="brand__mark">RG</span>
+      <p>Trusted computer &amp; security technology supplier in Kalaburagi since day one. CCTV, laptops, printers, inverters and more — installed and supported locally.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Navigate</h4>
+      <a href="{{ url_for('home') }}">Home</a>
+      <a href="{{ url_for('products_page') }}">Products</a>
+      <a href="{{ url_for('blog_page') }}">Blog</a>
+      <a href="{{ url_for('contact_page') }}">Contact</a>
+    </div>
+    <div class="footer-col">
+      <h4>Reach us</h4>
+      <a href="tel:{{ shop.phone }}">{{ shop.phone }}</a>
+      <a href="mailto:{{ shop.email }}">{{ shop.email }}</a>
+      <span class="footer-address">{{ shop.address }}</span>
+    </div>
+    <div class="footer-col">
+      <h4>Registration</h4>
+      <span class="mono">GSTIN: {{ shop.gstin }}</span>
+      <span class="mono">Prop: {{ shop.owner }}</span>
+    </div>
+  </div>
+  <div class="site-footer__bottom">
+    <span>&copy; {{ shop.name }}. All rights reserved.</span>
+    <a href="{{ url_for('admin_login') }}" class="footer-admin">Admin</a>
+  </div>
+</footer>
+
+<!-- Call Popup Modal -->
+<div class="modal-overlay" id="callModal" role="dialog" aria-modal="true" aria-labelledby="callModalTitle" hidden>
+  <div class="modal call-modal">
+    <button class="modal__close" id="callModalClose" aria-label="Close">&times;</button>
+    <div class="call-modal__icon">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+    </div>
+    <h3 id="callModalTitle">Call Revanagiri now</h3>
+    <p>Talk to us directly about CCTV, laptops, printers, or any product you need.</p>
+    <a href="tel:{{ shop.phone }}" class="call-modal__number mono">{{ shop.phone }}</a>
+    <a href="tel:{{ shop.phone }}" class="btn btn--primary btn--full">Dial {{ shop.phone }}</a>
+  </div>
+</div>
+
+<!-- Floating call button (mobile) -->
+<a href="tel:{{ shop.phone }}" class="fab-call" aria-label="Call {{ shop.phone }}">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+</a>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+{% block extra_scripts %}{% endblock %}
+</body>
+</html>

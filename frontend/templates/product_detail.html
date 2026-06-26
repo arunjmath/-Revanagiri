@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}{{ product.name }} — {{ shop.name }}{% endblock %}
+
+{% block content %}
+<div class="product-detail">
+  <div class="product-detail__img">
+    {% if product.image %}
+      <img src="{{ url_for('static', filename='uploads/' + product.image) }}" alt="{{ product.name }}">
+    {% else %}
+      <span class="mono" style="color:var(--slate-dim);">NO IMAGE AVAILABLE</span>
+    {% endif %}
+  </div>
+  <div>
+    <span class="product-detail__cat">{{ product.category }}</span>
+    <h1>{{ product.name }}</h1>
+    {% if product.price %}<span class="product-detail__price">₹{{ product.price }}</span>{% endif %}
+
+    <span class="status-pill {{ 'status-pill--in' if product.in_stock else 'status-pill--out' }}" style="margin-bottom:18px;display:inline-block;">
+      {{ 'IN STOCK' if product.in_stock else 'OUT OF STOCK' }}
+    </span>
+
+    {% if product.description %}
+    <p class="product-detail__desc">{{ product.description }}</p>
+    {% endif %}
+
+    {% if product.specs %}
+    <div class="specs-box">
+      <span class="specs-box__label">Specifications</span>
+      {{ product.specs }}
+    </div>
+    {% endif %}
+
+    <div style="display:flex;gap:14px;flex-wrap:wrap;">
+      <button class="btn btn--call" data-open-call><span class="btn-label">Call to Enquire —</span> {{ shop.phone }}</button>
+      <a href="{{ url_for('contact_page') }}?product={{ product.name|urlencode }}" class="btn btn--ghost">Send Enquiry Form</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

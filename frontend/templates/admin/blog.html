@@ -1,0 +1,43 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}Blog — Admin{% endblock %}
+
+{% block admin_content %}
+<div class="admin-topbar">
+  <h1>Blog Posts</h1>
+  <a href="{{ url_for('admin_new_post') }}" class="btn btn--primary">+ Write New Post</a>
+</div>
+
+<div class="admin-table-wrap">
+  <table class="admin-table">
+    <thead>
+      <tr><th>Image</th><th>Title</th><th>Status</th><th>Date</th><th>Actions</th></tr>
+    </thead>
+    <tbody>
+      {% for post in posts %}
+      <tr>
+        <td>
+          {% if post.image %}
+            <img src="{{ url_for('static', filename='uploads/' + post.image) }}" class="table-thumb" alt="">
+          {% else %}
+            <div class="table-thumb"></div>
+          {% endif %}
+        </td>
+        <td>{{ post.title }}</td>
+        <td><span class="status-pill {{ 'status-pill--in' if post.published else 'status-pill--closed' }}">{{ 'PUBLISHED' if post.published else 'DRAFT' }}</span></td>
+        <td class="mono" style="color:var(--slate);font-size:0.78rem;">{{ post.created_at|fmtdate }}</td>
+        <td>
+          <div class="table-actions">
+            <a href="{{ url_for('admin_edit_post', post_id=post._id) }}" class="btn btn--ghost btn--sm">Edit</a>
+            <form method="post" action="{{ url_for('admin_delete_post', post_id=post._id) }}" onsubmit="return confirm('Delete this post?');">
+              <button type="submit" class="btn btn--danger btn--sm">Delete</button>
+            </form>
+          </div>
+        </td>
+      </tr>
+      {% else %}
+      <tr><td colspan="5" style="text-align:center;color:var(--slate);padding:30px;">No blog posts yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

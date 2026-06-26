@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Login — {{ shop.name }}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="login-shell">
+  <div class="login-card">
+    <div class="login-card__brand">
+      <span class="brand__mark">RG</span>
+      <span class="brand__text">
+        <span class="brand__name">Revanagiri</span>
+        <span class="brand__tag">Computer &amp; Security Systems</span>
+      </span>
+    </div>
+    <h2>Admin Login</h2>
+    <p class="sub">Sign in to manage products, blog posts and enquiries.</p>
+
+    {% if error %}
+    <div class="form-error">{{ error }}</div>
+    {% endif %}
+
+    <form method="post" action="{{ url_for('admin_login') }}">
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" required autofocus>
+      </div>
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" required>
+      </div>
+      <button type="submit" class="btn btn--primary btn--full">Log In</button>
+    </form>
+
+    <div style="text-align:center;margin-top:20px;">
+      <a href="{{ url_for('home') }}" class="mono" style="font-size:0.8rem;color:var(--slate);">← Back to website</a>
+    </div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,67 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}{{ 'Edit' if product else 'Add' }} Product — Admin{% endblock %}
+
+{% block admin_content %}
+<div class="admin-topbar">
+  <h1>{{ 'Edit Product' if product else 'Add New Product' }}</h1>
+  <a href="{{ url_for('admin_products') }}" class="btn btn--ghost btn--sm">← Back to Products</a>
+</div>
+
+{% if error %}
+<div class="form-error" style="max-width:640px;">{{ error }}</div>
+{% endif %}
+
+<div class="admin-card">
+  <form method="post" enctype="multipart/form-data">
+    {% if product and product.image %}
+    <div class="form-group">
+      <label>Current Image</label>
+      <img src="{{ url_for('static', filename='uploads/' + product.image) }}" class="current-image" alt="">
+    </div>
+    {% endif %}
+
+    <div class="form-group">
+      <label for="image">{{ 'Replace Image' if product else 'Product Image' }}</label>
+      <input type="file" id="image" name="image" accept="image/*">
+    </div>
+
+    <div class="form-group">
+      <label for="name">Product Name *</label>
+      <input type="text" id="name" name="name" value="{{ product.name if product else '' }}" required>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="category">Category</label>
+        <select id="category" name="category">
+          {% for c in categories %}
+          <option value="{{ c }}" {% if product and product.category==c %}selected{% endif %}>{{ c }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="price">Price (₹)</label>
+        <input type="text" id="price" name="price" value="{{ product.price if product else '' }}" placeholder="e.g. 12999">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="description">Description</label>
+      <textarea id="description" name="description">{{ product.description if product else '' }}</textarea>
+    </div>
+
+    <div class="form-group">
+      <label for="specs">Specifications (one per line)</label>
+      <textarea id="specs" name="specs" placeholder="e.g.&#10;Resolution: 5MP&#10;Night Vision: Yes&#10;Storage: 1TB HDD included">{{ product.specs if product else '' }}</textarea>
+    </div>
+
+    <div class="form-group checkbox-row">
+      <input type="checkbox" id="in_stock" name="in_stock_checkbox" {% if not product or product.in_stock %}checked{% endif %} onchange="document.getElementById('in_stock_hidden').value = this.checked ? 'true' : 'false';">
+      <input type="hidden" id="in_stock_hidden" name="in_stock" value="{{ 'true' if (not product or product.in_stock) else 'false' }}">
+      <label for="in_stock" style="margin:0;">In Stock</label>
+    </div>
+
+    <button type="submit" class="btn btn--primary">{{ 'Save Changes' if product else 'Add Product' }}</button>
+  </form>
+</div>
+{% endblock %}

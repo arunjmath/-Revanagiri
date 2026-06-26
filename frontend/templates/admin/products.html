@@ -1,0 +1,44 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}Products — Admin{% endblock %}
+
+{% block admin_content %}
+<div class="admin-topbar">
+  <h1>Products</h1>
+  <a href="{{ url_for('admin_new_product') }}" class="btn btn--primary">+ Add Product</a>
+</div>
+
+<div class="admin-table-wrap">
+  <table class="admin-table">
+    <thead>
+      <tr><th>Image</th><th>Name</th><th>Category</th><th>Price</th><th>Stock</th><th>Actions</th></tr>
+    </thead>
+    <tbody>
+      {% for p in products %}
+      <tr>
+        <td>
+          {% if p.image %}
+            <img src="{{ url_for('static', filename='uploads/' + p.image) }}" class="table-thumb" alt="">
+          {% else %}
+            <div class="table-thumb"></div>
+          {% endif %}
+        </td>
+        <td>{{ p.name }}</td>
+        <td class="mono" style="color:var(--slate);">{{ p.category }}</td>
+        <td class="mono">{% if p.price %}₹{{ p.price }}{% else %}—{% endif %}</td>
+        <td><span class="status-pill {{ 'status-pill--in' if p.in_stock else 'status-pill--out' }}">{{ 'IN STOCK' if p.in_stock else 'OUT' }}</span></td>
+        <td>
+          <div class="table-actions">
+            <a href="{{ url_for('admin_edit_product', product_id=p._id) }}" class="btn btn--ghost btn--sm">Edit</a>
+            <form method="post" action="{{ url_for('admin_delete_product', product_id=p._id) }}" onsubmit="return confirm('Delete this product?');">
+              <button type="submit" class="btn btn--danger btn--sm">Delete</button>
+            </form>
+          </div>
+        </td>
+      </tr>
+      {% else %}
+      <tr><td colspan="6" style="text-align:center;color:var(--slate);padding:30px;">No products yet. Click "Add Product" to start.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

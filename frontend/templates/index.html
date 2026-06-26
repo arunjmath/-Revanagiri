@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+{% block title %}{{ shop.name }} — CCTV, Laptops, Computers & More in Kalaburagi{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="hero__inner">
+    <div>
+      <div class="hero__eyebrow"><span class="dot dot--live"></span> AUTHORIZED DEALER · KALABURAGI</div>
+      <h1>Technology We Live — <span>CCTV, Computers &amp; Security</span> for your home and business</h1>
+      <p>From CCTV cameras and biometric devices to laptops, printers and inverters — Revanagiri Computer &amp; Security Systems supplies, installs and supports it all, locally in Kalaburagi.</p>
+      <div class="hero__ctas">
+        <a href="{{ url_for('products_page') }}" class="btn btn--primary">Browse Products</a>
+        <button class="btn btn--ghost" data-open-call>Call {{ shop.phone }}</button>
+      </div>
+      <div class="hero__stats">
+        <div class="hero__stat"><span class="hero__stat-num">10+</span><span class="hero__stat-label">PRODUCT CATEGORIES</span></div>
+        <div class="hero__stat"><span class="hero__stat-num">100%</span><span class="hero__stat-label">LOCAL SUPPORT</span></div>
+        <div class="hero__stat"><span class="hero__stat-num">GST</span><span class="hero__stat-label">REGISTERED DEALER</span></div>
+      </div>
+    </div>
+    <div class="hero__panel">
+      <div class="hero__panel-head"><span>WHY CHOOSE US</span></div>
+      <div class="hero__panel-row"><span>✓ Local installation &amp; support</span></div>
+      <div class="hero__panel-row"><span>✓ Genuine, warrantied products</span></div>
+      <div class="hero__panel-row"><span>✓ CCTV, computers &amp; more — one shop</span></div>
+      <div class="hero__panel-row"><span>✓ Fast response on call</span></div>
+      <div class="hero__panel-cta">
+        <button class="btn btn--call btn--full" data-open-call>Call {{ shop.phone }}</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">Catalog</div>
+      <h2>Featured Products</h2>
+      <p>A look at what's currently in stock — CCTV systems, computing equipment, printers and home electronics.</p>
+    </div>
+
+    {% if products %}
+    <div class="grid">
+      {% for p in products %}
+      <a href="{{ url_for('product_detail', product_id=p._id) }}" class="product-card">
+        <div class="product-card__img">
+          {% if p.in_stock %}<span class="stock-badge stock-badge--in">IN STOCK</span>{% else %}<span class="stock-badge stock-badge--out">OUT OF STOCK</span>{% endif %}
+          {% if p.image %}
+            <img src="{{ url_for('static', filename='uploads/' + p.image) }}" alt="{{ p.name }}">
+          {% else %}
+            <span class="placeholder">NO IMAGE</span>
+          {% endif %}
+        </div>
+        <div class="product-card__body">
+          <span class="product-card__cat">{{ p.category }}</span>
+          <span class="product-card__name">{{ p.name }}</span>
+          <span class="product-card__desc">{{ p.description }}</span>
+          <div class="product-card__footer">
+            {% if p.price %}<span class="product-card__price">₹{{ p.price }}</span>{% else %}<span></span>{% endif %}
+            <span class="mono" style="font-size:0.78rem;color:var(--slate);">View →</span>
+          </div>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state">
+      <h3>No products added yet</h3>
+      <p>Log in to the admin panel to start adding your catalog.</p>
+    </div>
+    {% endif %}
+
+    <div style="text-align:center;margin-top:36px;">
+      <a href="{{ url_for('products_page') }}" class="btn btn--ghost">View All Products</a>
+    </div>
+  </div>
+</section>
+
+{% if posts %}
+<section class="section" style="background:var(--navy-surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">From the Blog</div>
+      <h2>Tips &amp; Updates</h2>
+    </div>
+    <div class="blog-grid">
+      {% for post in posts %}
+      <a href="{{ url_for('blog_detail', slug=post.slug) }}" class="blog-card">
+        <div class="blog-card__img">
+          {% if post.image %}
+            <img src="{{ url_for('static', filename='uploads/' + post.image) }}" alt="{{ post.title }}">
+          {% endif %}
+        </div>
+        <div class="blog-card__body">
+          <span class="blog-card__date mono">{{ post.created_at|fmtdate }}</span>
+          <span class="blog-card__title">{{ post.title }}</span>
+          <span class="blog-card__excerpt">{{ post.excerpt }}</span>
+          <span class="blog-card__readmore">Read more →</span>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="section">
+  <div class="container" style="text-align:center;">
+    <div class="eyebrow" style="justify-content:center;">Need something installed?</div>
+    <h2 style="margin-bottom:14px;">Talk to us directly — we'll guide you to the right product</h2>
+    <p style="color:var(--slate);margin-bottom:24px;">CCTV setup, laptop repair, printer ink refills, biometric devices — call now or send an enquiry.</p>
+    <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;">
+      <button class="btn btn--call" data-open-call><span class="btn-label">Call Now —</span> {{ shop.phone }}</button>
+      <a href="{{ url_for('contact_page') }}" class="btn btn--ghost">Send an Enquiry</a>
+    </div>
+  </div>
+</section>
+{% endblock %}
