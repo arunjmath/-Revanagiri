@@ -80,7 +80,7 @@ SHOP_INFO = {
     "email": os.getenv("SHOP_EMAIL", "revanagiricomputers@gmail.com"),
     "gstin": os.getenv("SHOP_GSTIN", "29BKQPV3231D1ZV"),
     "address": os.getenv("SHOP_ADDRESS", "Jawali Complex, Super Market, Kalaburagi - 585101, Karnataka"),
-    "owner": "Veeresha",
+    "owner": "Veeresh",
 }
 
 # ---------------------------------------------------------------------------
